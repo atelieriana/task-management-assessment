@@ -1,0 +1,25 @@
+name: TaskManager
+services:
+    app:
+        image: ibnuauliana/php83:alpine-nginx-mysql
+        container_name: "app"
+        working_dir: /application
+        ports:
+            - "80:80"
+        volumes:
+            - ../:/application
+        environment:
+            TZ: "Asia/Jakarta"
+        depends_on:
+            - database
+    database:
+        image: mysql:oraclelinux9
+        container_name: "database"
+        ports:
+            - "3306:3306"
+        command: --default-time-zone="+07:00"
+        volumes:
+            - /Users/ibnuaulianugrahaalihaq/Database/MySQLAssessment:/var/lib/mysql
+        environment:
+            MYSQL_ROOT_PASSWORD: "P!sang#123"
+            TZ: "Asia/Jakarta"
